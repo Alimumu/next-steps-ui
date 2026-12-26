@@ -1,0 +1,9 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "next-steps-ui",
+  "displayName": "Next Steps UI",
+  "version": "0.1.0",
+  "description": "Minimal interactive next-step cards (N1/N2/N3) for Antigravity with one-click Advance, Park, and Edit actions plus a persistent parked pool.",
+  "license": "MIT",
+  "keywords": ["next-steps", "workflow", "mcp-app", "ui", "antigravity"]
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Next Steps UI — Offline Interactive Demo</title>
+<style>
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f6f8fa;
+    --color-background-tertiary: #eaeef2;
+    --color-background-info: rgba(37, 99, 235, 0.12);
+    --color-background-warning: rgba(217, 119, 6, 0.14);
+    --color-text-primary: #1f2328;
+    --color-text-secondary: #656d76;
+    --color-text-info: #2563eb;
+    --color-text-warning: #b45309;
+    --color-text-success: #15803d;
+    --color-border-primary: #d0d7de;
+    --color-border-info: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #0d1117;
+      --color-background-secondary: #161b22;
+      --color-background-tertiary: #21262d;
+      --color-background-info: rgba(56, 139, 253, 0.18);
+      --color-background-warning: rgba(210, 153, 34, 0.2);
+      --color-text-primary: #e6edf3;
+      --color-text-secondary: #8b949e;
+      --color-text-info: #58a6ff;
+      --color-text-warning: #d29922;
+      --color-text-success: #3fb950;
+      --color-border-primary: #30363d;
+      --color-border-info: #58a6ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .page { max-width: 720px; margin: 0 auto; }
+  .intro { margin-bottom: 16px; color: var(--color-text-secondary); font-size: 13px; }
+  .intro h1 { margin: 0 0 6px; font-size: 18px; color: var(--color-text-primary); }
+  .wrap {
+    border: 1px solid var(--color-border-primary);
+    border-radius: 10px;
+    background: var(--color-background-secondary);
+    overflow: hidden;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 12px; border-bottom: 1px solid var(--color-border-primary);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .topbar-title { font-weight: 600; font-size: 12px; }
+  .tab-btn, .btn {
+    border: 1px solid var(--color-border-primary);
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer;
+  }
+  .btn-primary {
+    border-color: var(--color-border-info);
+    background: var(--color-background-info);
+    color: var(--color-text-info); font-weight: 600;
+  }
+  .step-item { padding: 9px 12px; border-bottom: 1px solid var(--color-border-primary); }
+  .step-item:last-child { border-bottom: none; }
+  .step-item.is-done { opacity: 0.62; }
+  .step-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .step-info { flex: 1 1 240px; }
+  .step-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .handle { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 12px; padding: 1px 6px; border-radius: 5px; background: var(--color-background-tertiary); }
+  .step-title { font-weight: 600; font-size: 13px; }
+  .step-detail { margin-top: 2px; font-size: 12px; color: var(--color-text-secondary); }
+  .step-actions { display: flex; gap: 6px; }
+  .badge-warn { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--color-background-warning); color: var(--color-text-warning); }
+  .meta-tag { font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--color-background-tertiary); color: var(--color-text-secondary); }
+  .status-ok { color: var(--color-text-success); font-size: 12px; font-weight: 500; }
+  .status-muted { color: var(--color-text-secondary); font-size: 12px; }
+  .edit-row { display: flex; gap: 6px; margin-top: 8px; }
+  .edit-input { flex: 1; padding: 5px 8px; font-size: 12px; border-radius: 6px; border: 1px solid var(--color-border-primary); background: var(--color-background-primary); color: var(--color-text-primary); }
+  .log { margin-top: 16px; padding: 12px; border-radius: 8px; border: 1px dashed var(--color-border-primary); font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--color-text-secondary); white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="intro">
+    <h1>Next Steps UI — 离线交互演示</h1>
+    <div>点击「▶ 推进」「⏸ 挂起」「✎ 修改」或右上角「挂起池」，体验三态决策流（下方实时显示发往对话的模拟消息）。</div>
+  </div>
+  <div id="app"></div>
+  <div id="log" class="log">[模拟对话输出日志] 等待点击...</div>
+</div>
+<script>
+const state = {
+  view: 'card',
+  context: '方案评审收尾',
+  steps: [
+    { id: 'N1', title: '落盘架构文档', detail: '将确认后的 API 契约写入 docs/api-spec.md 并做校验', heavy: false },
+    { id: 'N2', title: '全量回归测试', detail: '运行端到端 Playwright 测试套件并输出覆盖率报告', heavy: true },
+    { id: 'N3', title: '调研备选方案', detail: '对比 3 个开源消息队列在低配机器上的内存占用', heavy: false }
+  ],
+  parked: [
+    { uid: 'demo01', title: '升级 CI 缓存策略', detail: '将构建耗时从 4 分钟压到 90 秒以内', context: '部署优化', parked_at: '2026-12-26 18:00' }
+  ],
+  rowStatus: {}
+};
+
+function logMsg(msg) {
+  const el = document.getElementById('log');
+  el.textContent += '\n> ' + msg;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function render() {
+  const showPool = state.view === 'pool';
+  const body = showPool
+    ? (state.parked.length ? state.parked.map(item => `
+        <div class="step-item"><div class="step-main">
+          <div class="step-info">
+            <div class="step-head"><span class="step-title">${esc(item.title)}</span><span class="meta-tag">${esc(item.context)}</span></div>
+            <div class="step-detail">${esc(item.detail)}</div>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-primary" data-act="wake" data-uid="${item.uid}">▶ 唤醒</button>
+            <button class="btn" data-act="remove" data-uid="${item.uid}">✕ 移除</button>
+          </div>
+        </div></div>`).join('') : '<div class="step-item status-muted">挂起池为空</div>')
+    : state.steps.map((s, idx) => {
+        const st = state.rowStatus[idx] || '';
+        const actions = st === 'advanced'
+          ? '<span class="status-ok">✓ 已推进</span>'
+          : st === 'parked'
+            ? '<span class="status-muted">⏸ 已挂起</span>'
+            : `<button class="btn btn-primary" data-act="advance" data-idx="${idx}">▶ 推进</button>
+               <button class="btn" data-act="park" data-idx="${idx}">⏸ 挂起</button>
+               <button class="btn" data-act="edit" data-idx="${idx}">✎ 修改</button>`;
+        const editRow = st === 'editing'
+          ? `<div class="edit-row">
+               <input id="edit-${idx}" class="edit-input" value="${esc(s.detail)}" data-edit-idx="${idx}" />
+               <button class="btn btn-primary" data-act="submit-edit" data-idx="${idx}">发送</button>
+               <button class="btn" data-act="cancel-edit" data-idx="${idx}">取消</button>
+             </div>` : '';
+        return `<div class="step-item ${st==='advanced'||st==='parked'?'is-done':''}">
+          <div class="step-main">
+            <div class="step-info">
+              <div class="step-head">
+                <span class="handle">${esc(s.id)}</span>
+                <span class="step-title">${esc(s.title)}</span>
+                ${s.heavy ? '<span class="badge-warn">重/费Token</span>' : ''}
+              </div>
+              <div class="step-detail">${esc(s.detail)}</div>
+            </div>
+            <div class="step-actions">${actions}</div>
+          </div>${editRow}
+        </div>`;
+      }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="wrap">
+      <div class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-title">${showPool ? '挂起池' : '下一步建议'}</span>
+          ${!showPool ? `<span class="meta-tag">${esc(state.context)}</span>` : ''}
+        </div>
+        <button class="tab-btn" data-act="toggle">${showPool ? '← 返回建议' : `挂起池 (${state.parked.length})`}</button>
+      </div>
+      <div>${body}</div>
+    </div>`;
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const act = b.dataset.act, idx = Number(b.dataset.idx), uid = b.dataset.uid;
+  if (act === 'toggle') { state.view = state.view === 'pool' ? 'card' : 'pool'; }
+  else if (act === 'advance') {
+    const s = state.steps[idx];
+    state.rowStatus[idx] = 'advanced';
+    logMsg(`app.sendMessage("推进 ${s.id} ${s.title}：${s.detail}")`);
+  } else if (act === 'park') {
+    const s = state.steps[idx];
+    state.rowStatus[idx] = 'parked';
+    state.parked.unshift({ uid: 'p' + Date.now(), title: s.title, detail: s.detail, context: state.context });
+    logMsg(`[app-only 零Token] park_step("${s.title}") → 已静默写入挂起池`);
+  } else if (act === 'edit') { state.rowStatus[idx] = 'editing'; }
+  else if (act === 'cancel-edit') { state.rowStatus[idx] = ''; }
+  else if (act === 'submit-edit') {
+    const s = state.steps[idx], v = document.getElementById('edit-' + idx).value.trim();
+    if (v) { state.rowStatus[idx] = 'advanced'; logMsg(`app.sendMessage("修改并推进 ${s.id} ${s.title}：${v}")`); }
+  } else if (act === 'wake') {
+    const item = state.parked.find(x => x.uid === uid);
+    state.parked = state.parked.filter(x => x.uid !== uid);
+    if (item) logMsg(`app.sendMessage("唤醒挂起项「${item.title}」：${item.detail}")`);
+  } else if (act === 'remove') {
+    state.parked = state.parked.filter(x => x.uid !== uid);
+    logMsg(`[app-only] unpark_step("${uid}")`);
+  }
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
