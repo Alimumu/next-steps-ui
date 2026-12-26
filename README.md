@@ -3,6 +3,8 @@
 > **Turn read-only AI follow-up suggestions into a one-click three-state decision card (`Advance / Park / Edit`) for Antigravity.**
 >
 > 把 AI 对话末尾的“下一步建议”从只读文字升级为**三态交互决策卡（推进 / 挂起 / 修改）**——认同的 1 键执行，不急的 1 键静默沉入本地挂起池（零 Token、不打断对话），想微调的原地改完回车即发。
+>
+> **DeepSeek Harness（dsh）原生版：** [Alimumu/dsh-plugin-next-steps-ui](https://github.com/Alimumu/dsh-plugin-next-steps-ui)（MITNC-1.1，可与 AGY 共享同一挂起池）
 
 ---
 
