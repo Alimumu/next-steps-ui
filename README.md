@@ -52,9 +52,11 @@ open demo/preview.html
 
 ---
 
-## 30 秒安装（零依赖，开箱即用）
+## 30 秒安装（零配置、零依赖，开箱即用）
 
-仓库已包含预编译好的单文件 `ui/app.html`，运行只需系统自带的 `python3`（零第三方 Python 依赖，无需 Node.js）：
+仓库已包含预编译单文件 `ui/app.html` 与内置触发规则 `rules/AGENTS.md`（**无需手改你的 `GEMINI.md`**，开启插件自动生效，关闭插件自动卸载），运行只需系统自带 `python3`（零第三方 Python 依赖，无需 Node.js）：
+
+**macOS / Linux：**
 
 ```bash
 git clone https://github.com/Alimumu/next-steps-ui.git
@@ -62,17 +64,10 @@ cd next-steps-ui
 bash install.sh
 ```
 
-安装完成后，Antigravity 会自动发现 `~/.gemini/config/plugins/next-steps-ui`。如需立即生效，可在 **Plugins Manager / MCP Servers** 中刷新或启用 `Next Steps UI`。
+**Windows：**
+将本仓库的 `plugin.json`、`mcp_config.json`、`bin/`、`ui/`、`rules/` 复制到 `%USERPROFILE%\.gemini\config\plugins\next-steps-ui\`；若系统仅注册了 `python` 命令（而非 `python3`），将 `mcp_config.json` 中的 `"python3"` 改为 `"python"` 即可。
 
----
-
-## 配合全局规则使用（推荐）
-
-在你的 `~/.gemini/GEMINI.md`（或项目规则）中加入 1 行触发约束：
-
-```markdown
-- **对话收尾行动建议**：每次对话阶段性结束时，给出 ≤ 3 个短句柄下一步建议（`N1/N2/N3`），复杂耗时任务标 `[重/费Token]`；优先调用 MCP 工具 `next-steps-ui_ui/propose_next_steps` 渲染交互卡片（无此工具时退回纯文本列表）。
-```
+安装完成后，Antigravity 会自动发现该插件。如需立即生效，可在 **Plugins Manager / MCP Servers** 中刷新或启用 `Next Steps UI`。
 
 ---
 
@@ -121,6 +116,7 @@ node build.mjs
 next-steps-ui/
 ├── plugin.json          # Antigravity 插件清单
 ├── mcp_config.json      # MCP Server 启动配置
+├── rules/AGENTS.md      # 内置极简触发规则（免改 GEMINI.md，随插件启停）
 ├── bin/server.py        # 零依赖 Python MCP stdio Server（仅向模型暴露 1 个工具）
 ├── ui/app.html          # 预打包单文件 MCP App UI（内嵌 @modelcontextprotocol/ext-apps）
 ├── ui-src/              # UI 源码与 esbuild 单文件打包脚本
