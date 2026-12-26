@@ -126,9 +126,9 @@ next-steps-ui/
 ├── ui-src/              # UI 源码与 esbuild 单文件打包脚本
 ├── demo/preview.html    # 浏览器离线交互演示页
 ├── install.sh           # 一键安装脚本
-└── LICENSE              # MIT
+└── LICENSE              # MITNC-1.1 (LicenseRef-MITNC-1.1)
 ```
 
 ## License
 
-MIT
+[MIT + No Capture License (MITNC-1.1)](./LICENSE) (`LicenseRef-MITNC-1.1`, Source-Available License)
