@@ -21,6 +21,16 @@
 
 ---
 
+## 与同类工具的差异（Comparison）
+
+| 类别与代表项目 | 交互形态 | 与 `Next Steps UI` 的核心差异 |
+| :--- | :--- | :--- |
+| **阻塞弹窗派**<br>`cunzhi`（寸止）、`interactive-feedback-mcp` | 弹出外部独立 Web/GUI 窗口并阻塞回合 | 本项目基于原生 **MCP Apps（SEP-1865）** 内嵌对话流，不切窗口、不卡死对话 |
+| **跟进建议按钮派**<br>`followup-suggest` | 输入框上方生成可点击提示词 | 本项目额外提供 **`⏸ 挂起` 零 Token 旁路落盘 + 本地/Obsidian 挂起池 + 随时唤醒** |
+| **结构化问答派**<br>`ask-user-mcp-app` / `ask_question` | 任务中途阻塞式单选/多选表单 | 本项目聚焦**收尾阶段的非阻塞三态决策路由（推进 / 挂起 / 修改）** |
+
+---
+
 ## 交互预览（Offline Demo）
 
 无需安装即可在浏览器直接体验完整交互（含推进 / 挂起 / 修改 / 挂起池唤醒）：
@@ -47,7 +57,7 @@ open demo/preview.html
 仓库已包含预编译好的单文件 `ui/app.html`，运行只需系统自带的 `python3`（零第三方 Python 依赖，无需 Node.js）：
 
 ```bash
-git clone <your-repo-url> next-steps-ui
+git clone https://github.com/Alimumu/next-steps-ui.git
 cd next-steps-ui
 bash install.sh
 ```
